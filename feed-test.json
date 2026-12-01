@@ -13,7 +13,7 @@
       "mcPath": "tv/severance",
       "metacritic": "85",
       "posterPath": "324479701/s166/Severance.jpg",
-      "posterURL": "https://images.justwatch.com/poster/324479701/s166/Severance.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
       "rental": "",
       "rottenTomatoes": "95",
       "rtPath": "tv/severance",
@@ -25,7 +25,12 @@
       "title": "Severance",
       "trailerID": "xEQP4VVuyrY",
       "trailerLanguage": "EN",
-      "year": 2022
+      "year": 2022,
+      "tmdbID": 95396,
+      "tmdbMediaType": "tv",
+      "tmdbPosterPath": "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+      "tmdbBackdropPath": "/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/ixgFmf1X59PUZam2qbAfskx2gQr.jpg"
     },
     {
       "availabilityDate": "18.10.2026",
@@ -39,7 +44,7 @@
       "mcPath": "tv/sugar",
       "metacritic": "69",
       "posterPath": "350522945/s166/sugar-0.jpg",
-      "posterURL": "https://images.justwatch.com/poster/350522945/s166/sugar-0.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/qJ1x2XU2mSoZW2P5x9d0Y56Pfve.jpg",
       "rental": "",
       "rottenTomatoes": "89",
       "rtPath": "tv/sugar_2024",
@@ -51,7 +56,12 @@
       "title": "Sugar",
       "trailerID": "twvPGxuEOEA",
       "trailerLanguage": "EN",
-      "year": 2024
+      "year": 2024,
+      "tmdbID": 203744,
+      "tmdbMediaType": "tv",
+      "tmdbPosterPath": "/qJ1x2XU2mSoZW2P5x9d0Y56Pfve.jpg",
+      "tmdbBackdropPath": "/hL8GNwTjFlvB3nyMuIYldLWWYb5.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/hL8GNwTjFlvB3nyMuIYldLWWYb5.jpg"
     },
     {
       "availabilityDate": "26.11.2026",
@@ -65,7 +75,7 @@
       "mcPath": "tv/the-bear",
       "metacritic": "83",
       "posterPath": "347285080/s166/The-Bear.jpg",
-      "posterURL": "https://images.justwatch.com/poster/347285080/s166/The-Bear.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/14zAGUZmtZ5zXrf51ose34nlyL9.jpg",
       "rental": "",
       "rottenTomatoes": "93",
       "rtPath": "tv/the_bear",
@@ -77,7 +87,12 @@
       "title": "The Bear",
       "trailerID": "iN9Yu9lrssg",
       "trailerLanguage": "EN",
-      "year": 2022
+      "year": 2022,
+      "tmdbID": 136315,
+      "tmdbMediaType": "tv",
+      "tmdbPosterPath": "/14zAGUZmtZ5zXrf51ose34nlyL9.jpg",
+      "tmdbBackdropPath": "/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg"
     },
     {
       "availabilityDate": "27.11.2026",
@@ -91,7 +106,7 @@
       "mcPath": "tv/slow-horses",
       "metacritic": "82",
       "posterPath": "354752394/s166/Slow-Horses.jpg",
-      "posterURL": "https://images.justwatch.com/poster/354752394/s166/Slow-Horses.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/iGlInaVyhWQm3whmikpLHivO1Wd.jpg",
       "rental": "",
       "rottenTomatoes": "97",
       "rtPath": "tv/slow_horses",
@@ -103,7 +118,12 @@
       "title": "Slow Horses",
       "trailerID": "O9ZJChzPn0U",
       "trailerLanguage": "EN",
-      "year": 2022
+      "year": 2022,
+      "tmdbID": 95480,
+      "tmdbMediaType": "tv",
+      "tmdbPosterPath": "/iGlInaVyhWQm3whmikpLHivO1Wd.jpg",
+      "tmdbBackdropPath": "/gPQppUnLx9vqPDLz3WwZ2HJsNbt.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/gPQppUnLx9vqPDLz3WwZ2HJsNbt.jpg"
     },
     {
       "availabilityDate": "12.11.2026",
@@ -117,7 +137,7 @@
       "mcPath": "tv/ripley",
       "metacritic": "76",
       "posterPath": "318156920/s166/ripley.jpg",
-      "posterURL": "https://images.justwatch.com/poster/318156920/s166/ripley.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/rpSo8z9alultGVTqQ3dkLEyU8xx.jpg",
       "rental": "",
       "rottenTomatoes": "86",
       "rtPath": "tv/ripley",
@@ -129,7 +149,12 @@
       "title": "Ripley",
       "trailerID": "0ri2biYLeaI",
       "trailerLanguage": "EN",
-      "year": 2024
+      "year": 2024,
+      "tmdbID": 94028,
+      "tmdbMediaType": "tv",
+      "tmdbPosterPath": "/rpSo8z9alultGVTqQ3dkLEyU8xx.jpg",
+      "tmdbBackdropPath": "/Av4ku3UIoWBbxNxKjXrFohMS6xi.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/Av4ku3UIoWBbxNxKjXrFohMS6xi.jpg"
     },
     {
       "availabilityDate": "28.11.2026",
@@ -143,7 +168,7 @@
       "mcPath": "movie/the-holdovers",
       "metacritic": "82",
       "posterPath": "",
-      "posterURL": "https://images.contentstack.io/v3/assets/blt13adb7e2033fcee5/bltfca6126502cabc4f/6b00b999456a438a151334d1/TheHoldovers_keyart_poster_2000x3000.jpg?width=2560",
+      "posterURL": "https://image.tmdb.org/t/p/w500/i0uysMjOyxRGS2jwI7781NeOc57.jpg",
       "rental": "Apple TV Store · Amazon Video · Rakuten TV · Sky Store · maxdome Store; Magenta TV (nur Leihe)",
       "rottenTomatoes": "97",
       "rtPath": "m/the_holdovers",
@@ -154,7 +179,12 @@
       "title": "The Holdovers",
       "trailerID": "AhKLpJmHhIg",
       "trailerLanguage": "EN",
-      "year": 2023
+      "year": 2023,
+      "tmdbID": 840430,
+      "tmdbMediaType": "movie",
+      "tmdbPosterPath": "/i0uysMjOyxRGS2jwI7781NeOc57.jpg",
+      "tmdbBackdropPath": "/57fhbxl9is7W7ur5v6UuvlNsoSg.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/57fhbxl9is7W7ur5v6UuvlNsoSg.jpg"
     },
     {
       "availabilityDate": "24.11.2026",
@@ -193,7 +223,7 @@
       "mcPath": "movie/anatomy-of-a-fall",
       "metacritic": "86",
       "posterPath": "310513510/s166/anatomie-dune-chute.jpg",
-      "posterURL": "https://images.justwatch.com/poster/310513510/s166/anatomie-dune-chute.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/1ho0d4LNZw3Y0voeKmSvPSgJOJ2.jpg",
       "rental": "Apple TV Store · Amazon Video · Rakuten TV · maxdome Store · Sky Store",
       "rottenTomatoes": "96",
       "rtPath": "m/anatomy_of_a_fall",
@@ -204,7 +234,12 @@
       "title": "Anatomy of a Fall",
       "trailerID": "FUXawkH-ONM",
       "trailerLanguage": "EN / OmU",
-      "year": 2023
+      "year": 2023,
+      "tmdbID": 915935,
+      "tmdbMediaType": "movie",
+      "tmdbPosterPath": "/1ho0d4LNZw3Y0voeKmSvPSgJOJ2.jpg",
+      "tmdbBackdropPath": "/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg"
     },
     {
       "availabilityDate": "28.11.2026",
@@ -218,7 +253,7 @@
       "mcPath": "movie/perfect-days",
       "metacritic": "80",
       "posterPath": "313379866/s166/perfect-days.jpg",
-      "posterURL": "https://images.justwatch.com/poster/313379866/s166/perfect-days.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/fB7aYghm0zFjzkVCnFireBJDTCt.jpg",
       "rental": "Apple TV Store · Amazon Video · Rakuten TV · maxdome Store · Sky Store",
       "rottenTomatoes": "96",
       "rtPath": "m/perfect_days_2023",
@@ -229,7 +264,12 @@
       "title": "Perfect Days",
       "trailerID": "QzZBbX5A1FA",
       "trailerLanguage": "EN / OmU",
-      "year": 2023
+      "year": 2023,
+      "tmdbID": 976893,
+      "tmdbMediaType": "movie",
+      "tmdbPosterPath": "/fB7aYghm0zFjzkVCnFireBJDTCt.jpg",
+      "tmdbBackdropPath": "/7WBIaphEm09Z8WFBo85kWGxYYkk.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/7WBIaphEm09Z8WFBo85kWGxYYkk.jpg"
     },
     {
       "availabilityDate": "28.11.2026",
@@ -243,7 +283,7 @@
       "mcPath": "movie/the-banshees-of-inisherin",
       "metacritic": "87",
       "posterPath": "302129550/s166/The-Banshees-of-Inisherin.jpg",
-      "posterURL": "https://images.justwatch.com/poster/302129550/s166/The-Banshees-of-Inisherin.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/51IhKxfTSmkhRhUJzrZSTf8vXzu.jpg",
       "rental": "Amazon Video · Apple TV Store · Rakuten TV · maxdome Store · Sky Store",
       "rottenTomatoes": "96",
       "rtPath": "m/the_banshees_of_inisherin",
@@ -254,7 +294,12 @@
       "title": "The Banshees of Inisherin",
       "trailerID": "uRu3zLOJN2c",
       "trailerLanguage": "EN",
-      "year": 2022
+      "year": 2022,
+      "tmdbID": 674324,
+      "tmdbMediaType": "movie",
+      "tmdbPosterPath": "/51IhKxfTSmkhRhUJzrZSTf8vXzu.jpg",
+      "tmdbBackdropPath": "/1vXD5HXqkhvsXFHE7KmCPZGPR1e.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/1vXD5HXqkhvsXFHE7KmCPZGPR1e.jpg"
     }
   ],
   "publishedAt": "2026-11-30",
