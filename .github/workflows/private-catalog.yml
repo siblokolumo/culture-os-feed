@@ -1,0 +1,41 @@
+name: Sync private series catalog
+on:
+  workflow_dispatch:
+    inputs:
+      refresh_all:
+        description: Refresh already matched titles
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - scripts/sync_private_catalog.py
+      - scripts/enrich_tmdb.py
+      - .github/workflows/private-catalog.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test catalog logic
+        run: python3 scripts/sync_private_catalog.py --self-test
+      - name: Install Google authentication dependencies
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 -m pip install google-auth==2.40.3 requests==2.32.5
+      - name: Sync private Google Sheet
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+          CULTURE_SHEET_ID: ${{ secrets.CULTURE_SHEET_ID }}
+          REFRESH_ALL: ${{ inputs.refresh_all }}
+        run: python3 scripts/sync_private_catalog.py
