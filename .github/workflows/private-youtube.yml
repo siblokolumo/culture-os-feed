@@ -1,0 +1,45 @@
+name: Search missing trailers on YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      search_limit:
+        description: Maximum titles to search (1–95)
+        type: number
+        default: 95
+      retry_review:
+        description: Also retry previously unsuccessful YouTube searches
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - scripts/search_private_youtube.py
+      - .github/workflows/private-youtube.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test YouTube selection
+        run: python3 scripts/search_private_youtube.py --self-test
+      - name: Install Google authentication dependencies
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 -m pip install google-auth==2.40.3 requests==2.32.5
+      - name: Find missing trailers and update private Google Sheet
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
+          CULTURE_SHEET_ID: ${{ secrets.CULTURE_SHEET_ID }}
+          SEARCH_LIMIT: ${{ inputs.search_limit }}
+          RETRY_REVIEW: ${{ inputs.retry_review }}
+        run: python3 scripts/search_private_youtube.py
