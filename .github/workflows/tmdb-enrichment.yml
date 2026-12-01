@@ -1,0 +1,43 @@
+name: Enrich feed with TMDB
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - feed.json
+      - feed-test.json
+      - scripts/enrich_tmdb.py
+      - .github/workflows/tmdb-enrichment.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmdb-feed-enrichment
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Test matching and feed compatibility
+        run: python3 scripts/enrich_tmdb.py --self-test
+      - name: Retrieve TMDB artwork
+        env:
+          TMDB_ACCESS_TOKEN: ${{ secrets.TMDB_ACCESS_TOKEN }}
+        run: python3 scripts/enrich_tmdb.py feed-test.json feed.json
+      - name: Publish only changed feeds
+        run: |
+          if git diff --quiet -- feed.json feed-test.json; then
+            echo "No feed changes needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- feed.json feed-test.json
+          git commit -m "Enrich Culture OS feeds with TMDB artwork"
+          git push origin HEAD:main
