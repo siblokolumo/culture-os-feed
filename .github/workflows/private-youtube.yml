@@ -1,5 +1,8 @@
 name: Search missing trailers on YouTube
 on:
+  schedule:
+    # 09:07 UTC = 10:07 CET / 11:07 CEST; avoid peak top-of-hour scheduling.
+    - cron: '7 9 * * *'
   workflow_dispatch:
     inputs:
       search_limit:
@@ -32,14 +35,14 @@ jobs:
       - name: Test YouTube selection
         run: python3 scripts/search_private_youtube.py --self-test
       - name: Install Google authentication dependencies
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         run: python3 -m pip install google-auth==2.40.3 requests==2.32.5
       - name: Find missing trailers and update private Google Sheet
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON }}
           CULTURE_SHEET_ID: ${{ secrets.CULTURE_SHEET_ID }}
-          SEARCH_LIMIT: ${{ inputs.search_limit }}
-          RETRY_REVIEW: ${{ inputs.retry_review }}
+          SEARCH_LIMIT: ${{ inputs.search_limit || 95 }}
+          RETRY_REVIEW: ${{ inputs.retry_review || false }}
         run: python3 scripts/search_private_youtube.py
