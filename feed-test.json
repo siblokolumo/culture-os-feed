@@ -30,7 +30,8 @@
       "tmdbMediaType": "tv",
       "tmdbPosterPath": "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
       "tmdbBackdropPath": "/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/ixgFmf1X59PUZam2qbAfskx2gQr.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+      "imdbID": "tt11280740"
     },
     {
       "availabilityDate": "18.10.2026",
@@ -44,7 +45,7 @@
       "mcPath": "tv/sugar",
       "metacritic": "69",
       "posterPath": "350522945/s166/sugar-0.jpg",
-      "posterURL": "https://image.tmdb.org/t/p/w500/qJ1x2XU2mSoZW2P5x9d0Y56Pfve.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/tLmwLYiI7EpPbhgmdeivNGY0xw7.jpg",
       "rental": "",
       "rottenTomatoes": "89",
       "rtPath": "tv/sugar_2024",
@@ -59,9 +60,10 @@
       "year": 2024,
       "tmdbID": 203744,
       "tmdbMediaType": "tv",
-      "tmdbPosterPath": "/qJ1x2XU2mSoZW2P5x9d0Y56Pfve.jpg",
+      "tmdbPosterPath": "/tLmwLYiI7EpPbhgmdeivNGY0xw7.jpg",
       "tmdbBackdropPath": "/hL8GNwTjFlvB3nyMuIYldLWWYb5.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/hL8GNwTjFlvB3nyMuIYldLWWYb5.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/hL8GNwTjFlvB3nyMuIYldLWWYb5.jpg",
+      "imdbID": "tt16418808"
     },
     {
       "availabilityDate": "26.11.2026",
@@ -75,7 +77,7 @@
       "mcPath": "tv/the-bear",
       "metacritic": "83",
       "posterPath": "347285080/s166/The-Bear.jpg",
-      "posterURL": "https://image.tmdb.org/t/p/w500/14zAGUZmtZ5zXrf51ose34nlyL9.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
       "rental": "",
       "rottenTomatoes": "93",
       "rtPath": "tv/the_bear",
@@ -90,9 +92,10 @@
       "year": 2022,
       "tmdbID": 136315,
       "tmdbMediaType": "tv",
-      "tmdbPosterPath": "/14zAGUZmtZ5zXrf51ose34nlyL9.jpg",
+      "tmdbPosterPath": "/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
       "tmdbBackdropPath": "/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+      "imdbID": "tt14452776"
     },
     {
       "availabilityDate": "27.11.2026",
@@ -106,7 +109,7 @@
       "mcPath": "tv/slow-horses",
       "metacritic": "82",
       "posterPath": "354752394/s166/Slow-Horses.jpg",
-      "posterURL": "https://image.tmdb.org/t/p/w500/iGlInaVyhWQm3whmikpLHivO1Wd.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
       "rental": "",
       "rottenTomatoes": "97",
       "rtPath": "tv/slow_horses",
@@ -121,9 +124,10 @@
       "year": 2022,
       "tmdbID": 95480,
       "tmdbMediaType": "tv",
-      "tmdbPosterPath": "/iGlInaVyhWQm3whmikpLHivO1Wd.jpg",
+      "tmdbPosterPath": "/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
       "tmdbBackdropPath": "/gPQppUnLx9vqPDLz3WwZ2HJsNbt.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/gPQppUnLx9vqPDLz3WwZ2HJsNbt.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/gPQppUnLx9vqPDLz3WwZ2HJsNbt.jpg",
+      "imdbID": "tt5875444"
     },
     {
       "availabilityDate": "12.11.2026",
@@ -154,7 +158,8 @@
       "tmdbMediaType": "tv",
       "tmdbPosterPath": "/rpSo8z9alultGVTqQ3dkLEyU8xx.jpg",
       "tmdbBackdropPath": "/Av4ku3UIoWBbxNxKjXrFohMS6xi.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/Av4ku3UIoWBbxNxKjXrFohMS6xi.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/Av4ku3UIoWBbxNxKjXrFohMS6xi.jpg",
+      "imdbID": "tt11016042"
     },
     {
       "availabilityDate": "28.11.2026",
@@ -168,7 +173,7 @@
       "mcPath": "movie/the-holdovers",
       "metacritic": "82",
       "posterPath": "",
-      "posterURL": "https://image.tmdb.org/t/p/w500/i0uysMjOyxRGS2jwI7781NeOc57.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
       "rental": "Apple TV Store · Amazon Video · Rakuten TV · Sky Store · maxdome Store; Magenta TV (nur Leihe)",
       "rottenTomatoes": "97",
       "rtPath": "m/the_holdovers",
@@ -182,9 +187,10 @@
       "year": 2023,
       "tmdbID": 840430,
       "tmdbMediaType": "movie",
-      "tmdbPosterPath": "/i0uysMjOyxRGS2jwI7781NeOc57.jpg",
+      "tmdbPosterPath": "/VHSzNBTwxV8vh7wylo7O9CLdac.jpg",
       "tmdbBackdropPath": "/57fhbxl9is7W7ur5v6UuvlNsoSg.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/57fhbxl9is7W7ur5v6UuvlNsoSg.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/57fhbxl9is7W7ur5v6UuvlNsoSg.jpg",
+      "imdbID": "tt14849194"
     },
     {
       "availabilityDate": "24.11.2026",
@@ -198,7 +204,7 @@
       "mcPath": "movie/past-lives",
       "metacritic": "94",
       "posterPath": "307701536/s166/past-lives.jpg",
-      "posterURL": "https://images.justwatch.com/poster/307701536/s166/past-lives.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
       "rental": "Apple TV Store · Amazon Video · Rakuten TV · maxdome Store · Sky Store",
       "rottenTomatoes": "95",
       "rtPath": "m/past_lives",
@@ -209,7 +215,13 @@
       "title": "Past Lives",
       "trailerID": "kA244xewjcI",
       "trailerLanguage": "EN / OmU",
-      "year": 2023
+      "year": 2023,
+      "tmdbID": 666277,
+      "tmdbMediaType": "movie",
+      "tmdbPosterPath": "/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
+      "tmdbBackdropPath": "/7HR38hMBl23lf38MAN63y4pKsHz.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/7HR38hMBl23lf38MAN63y4pKsHz.jpg",
+      "imdbID": "tt13238346"
     },
     {
       "availabilityDate": "20.11.2026",
@@ -239,7 +251,8 @@
       "tmdbMediaType": "movie",
       "tmdbPosterPath": "/1ho0d4LNZw3Y0voeKmSvPSgJOJ2.jpg",
       "tmdbBackdropPath": "/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg",
+      "imdbID": "tt17009710"
     },
     {
       "availabilityDate": "28.11.2026",
@@ -253,7 +266,7 @@
       "mcPath": "movie/perfect-days",
       "metacritic": "80",
       "posterPath": "313379866/s166/perfect-days.jpg",
-      "posterURL": "https://image.tmdb.org/t/p/w500/fB7aYghm0zFjzkVCnFireBJDTCt.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/tvUHVSTJV9ITON3oyHaWp7oaAc8.jpg",
       "rental": "Apple TV Store · Amazon Video · Rakuten TV · maxdome Store · Sky Store",
       "rottenTomatoes": "96",
       "rtPath": "m/perfect_days_2023",
@@ -267,9 +280,10 @@
       "year": 2023,
       "tmdbID": 976893,
       "tmdbMediaType": "movie",
-      "tmdbPosterPath": "/fB7aYghm0zFjzkVCnFireBJDTCt.jpg",
+      "tmdbPosterPath": "/tvUHVSTJV9ITON3oyHaWp7oaAc8.jpg",
       "tmdbBackdropPath": "/7WBIaphEm09Z8WFBo85kWGxYYkk.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/7WBIaphEm09Z8WFBo85kWGxYYkk.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/7WBIaphEm09Z8WFBo85kWGxYYkk.jpg",
+      "imdbID": "tt27503384"
     },
     {
       "availabilityDate": "28.11.2026",
@@ -283,7 +297,7 @@
       "mcPath": "movie/the-banshees-of-inisherin",
       "metacritic": "87",
       "posterPath": "302129550/s166/The-Banshees-of-Inisherin.jpg",
-      "posterURL": "https://image.tmdb.org/t/p/w500/51IhKxfTSmkhRhUJzrZSTf8vXzu.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg",
       "rental": "Amazon Video · Apple TV Store · Rakuten TV · maxdome Store · Sky Store",
       "rottenTomatoes": "96",
       "rtPath": "m/the_banshees_of_inisherin",
@@ -297,9 +311,10 @@
       "year": 2022,
       "tmdbID": 674324,
       "tmdbMediaType": "movie",
-      "tmdbPosterPath": "/51IhKxfTSmkhRhUJzrZSTf8vXzu.jpg",
+      "tmdbPosterPath": "/4yFG6cSPaCaPhyJ1vtGOtMD1lgh.jpg",
       "tmdbBackdropPath": "/1vXD5HXqkhvsXFHE7KmCPZGPR1e.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/1vXD5HXqkhvsXFHE7KmCPZGPR1e.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/1vXD5HXqkhvsXFHE7KmCPZGPR1e.jpg",
+      "imdbID": "tt11813216"
     }
   ],
   "publishedAt": "2026-11-30",

@@ -27,12 +27,13 @@
       "subscription": "Paramount+",
       "availabilityDate": "30.11.2026 (Paramount+ Österreich)",
       "trailerID": "VvYl1a1Px5Y",
-      "posterURL": "https://image.tmdb.org/t/p/w500/a3o7wAGUTu6Yw4fJbKYwrMOwHST.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/5Xc7WpWsgflfgEMoBlf9TmWhfbH.jpg",
       "tmdbID": 247718,
       "tmdbMediaType": "tv",
-      "tmdbPosterPath": "/a3o7wAGUTu6Yw4fJbKYwrMOwHST.jpg",
+      "tmdbPosterPath": "/5Xc7WpWsgflfgEMoBlf9TmWhfbH.jpg",
       "tmdbBackdropPath": "/h0OC7ouop8YLwbAVfS3UUE2Lw4T.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/h0OC7ouop8YLwbAVfS3UUE2Lw4T.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/h0OC7ouop8YLwbAVfS3UUE2Lw4T.jpg",
+      "imdbID": "tt31510819"
     },
     {
       "rottenTomatoes": "",
@@ -58,7 +59,13 @@
       "subscription": "Netflix",
       "availabilityDate": "30.11.2026 (Netflix; Staffel 4 veröffentlicht)",
       "trailerID": "for_t1ySDvk",
-      "posterURL": "https://dnm.nflximg.net/api/v6/2DuQlx0fM4wd1nzqm5BFBi6ILa8/AAAAQQ_Ro6MdzNwbkKD4XgzO_spoyzPhvMdpEXrzsGA1otmZ2c0wtOAgZdgKsi2Zhljf2hWshP1fj4YP9tY6p3za28tY6XjX2ruvt83fGf6uo7Tqgk67fkkuzaPFjN56l5DyGkgKZqofnXjSufmiJxRWslGt.jpg?r=786"
+      "posterURL": "https://image.tmdb.org/t/p/w500/cUy0ZYme43lop08nOtbQLWL0dX.jpg",
+      "tmdbID": 203857,
+      "tmdbMediaType": "tv",
+      "tmdbPosterPath": "/cUy0ZYme43lop08nOtbQLWL0dX.jpg",
+      "tmdbBackdropPath": "/hzznrBI07C2chXivlLYvEmQESP7.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/hzznrBI07C2chXivlLYvEmQESP7.jpg",
+      "imdbID": "tt17491088"
     },
     {
       "rottenTomatoes": "",
@@ -84,12 +91,13 @@
       "subscription": "HBO Max · HBO Max Amazon Channel (älterer Stand)",
       "availabilityDate": "10.08.2026 (JustWatch AT; älterer Stand)",
       "trailerID": "556N5vojtp0",
-      "posterURL": "https://image.tmdb.org/t/p/w500/6ziDxaVXo8JA3CsdzbF6eZYN6b.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/q13XJHdnsmxQL9rXRcnNDrZGHjO.jpg",
       "tmdbID": 66276,
       "tmdbMediaType": "tv",
-      "tmdbPosterPath": "/6ziDxaVXo8JA3CsdzbF6eZYN6b.jpg",
+      "tmdbPosterPath": "/q13XJHdnsmxQL9rXRcnNDrZGHjO.jpg",
       "tmdbBackdropPath": "/pXxaORRHxvdfdpZ5kux619UsBL4.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/pXxaORRHxvdfdpZ5kux619UsBL4.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/pXxaORRHxvdfdpZ5kux619UsBL4.jpg",
+      "imdbID": "tt2401256"
     },
     {
       "rottenTomatoes": "",
@@ -120,7 +128,8 @@
       "tmdbMediaType": "tv",
       "tmdbPosterPath": "/mZ7YFEOxAKfjXJKWm0sYFXQ8n8A.jpg",
       "tmdbBackdropPath": "/qcV7ebwtZcoRxBufUmXQl0KKdht.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/qcV7ebwtZcoRxBufUmXQl0KKdht.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/qcV7ebwtZcoRxBufUmXQl0KKdht.jpg",
+      "imdbID": "tt7671070"
     },
     {
       "rottenTomatoes": "",
@@ -146,12 +155,13 @@
       "subscription": "HBO Max · HBO Max Amazon Channel (älterer Stand)",
       "availabilityDate": "10.08.2026 (JustWatch AT; älterer Stand)",
       "trailerID": "uDcQbk78CSw",
-      "posterURL": "https://image.tmdb.org/t/p/w500/bgUmHGBN32v2WJAs0zTiceExbKv.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
       "tmdbID": 1438,
       "tmdbMediaType": "tv",
-      "tmdbPosterPath": "/bgUmHGBN32v2WJAs0zTiceExbKv.jpg",
+      "tmdbPosterPath": "/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
       "tmdbBackdropPath": "/aQTtua5pG490fMfeKgtYg5B853e.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/aQTtua5pG490fMfeKgtYg5B853e.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/aQTtua5pG490fMfeKgtYg5B853e.jpg",
+      "imdbID": "tt0306414"
     },
     {
       "rottenTomatoes": "",
@@ -176,12 +186,13 @@
       "subscription": "Netflix",
       "availabilityDate": "30.11.2026 (Netflix Österreich)",
       "trailerID": "zd3qXH9qN70",
-      "posterURL": "https://image.tmdb.org/t/p/w500/kWGvcPd5uHVtV2M46NP41Nkimjq.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/dLz9yHeLw4x4sD0WTSNi7HuK2ke.jpg",
       "tmdbID": 1483525,
       "tmdbMediaType": "movie",
-      "tmdbPosterPath": "/kWGvcPd5uHVtV2M46NP41Nkimjq.jpg",
+      "tmdbPosterPath": "/dLz9yHeLw4x4sD0WTSNi7HuK2ke.jpg",
       "tmdbBackdropPath": "/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
+      "imdbID": "tt37803364"
     },
     {
       "rottenTomatoes": "",
@@ -206,12 +217,13 @@
       "subscription": "Apple TV",
       "availabilityDate": "30.11.2026 (Apple TV Österreich)",
       "trailerID": "KkYCY5YR12U",
-      "posterURL": "https://image.tmdb.org/t/p/w500/vGFGGasYRflSerFShN5aZ2cueUp.jpg",
+      "posterURL": "https://image.tmdb.org/t/p/w500/eI0QW02PYqhnmIvLRdn9vrfVVP7.jpg",
       "tmdbID": 1288069,
       "tmdbMediaType": "movie",
-      "tmdbPosterPath": "/vGFGGasYRflSerFShN5aZ2cueUp.jpg",
+      "tmdbPosterPath": "/eI0QW02PYqhnmIvLRdn9vrfVVP7.jpg",
       "tmdbBackdropPath": "/tKvVgMfM6GS4AGZn2KhP8bX1mJm.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/tKvVgMfM6GS4AGZn2KhP8bX1mJm.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/tKvVgMfM6GS4AGZn2KhP8bX1mJm.jpg",
+      "imdbID": "tt6262770"
     },
     {
       "rottenTomatoes": "",
@@ -241,7 +253,8 @@
       "tmdbMediaType": "movie",
       "tmdbPosterPath": "/xQadpnoLokxzN3hRpCPbBGpxsiz.jpg",
       "tmdbBackdropPath": "/vSQ2FK4LzevXeHeXvEHb7t4I0SW.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/vSQ2FK4LzevXeHeXvEHb7t4I0SW.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/vSQ2FK4LzevXeHeXvEHb7t4I0SW.jpg",
+      "imdbID": "tt1832382"
     },
     {
       "rottenTomatoes": "",
@@ -271,7 +284,8 @@
       "tmdbMediaType": "movie",
       "tmdbPosterPath": "/1NxGNQchGBTHXJ6RShLY1IlZqWn.jpg",
       "tmdbBackdropPath": "/woYGBHERSMhIHqmkkRCbCXp81l4.jpg",
-      "backdropURL": "https://image.tmdb.org/t/p/w1280/woYGBHERSMhIHqmkkRCbCXp81l4.jpg"
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/woYGBHERSMhIHqmkkRCbCXp81l4.jpg",
+      "imdbID": "tt10370710"
     },
     {
       "rottenTomatoes": "",
@@ -296,7 +310,13 @@
       "subscription": "MUBI · MUBI Amazon Channel · HBO Max · HBO Max Amazon Channel (älterer Stand)",
       "availabilityDate": "09.08.2026 (JustWatch AT; älterer Stand)",
       "trailerID": "vXKcWRu8K_U",
-      "posterURL": "https://image.tmdb.org/t/p/original/qzMPWiyw5CD2DI0NmRN3X1QMtTu.jpg"
+      "posterURL": "https://image.tmdb.org/t/p/w500/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
+      "tmdbID": 965150,
+      "tmdbMediaType": "movie",
+      "tmdbPosterPath": "/evKz85EKouVbIr51zy5fOtpNRPg.jpg",
+      "tmdbBackdropPath": "/4jdduww9j5RyzO4ITRcuBFhqNN1.jpg",
+      "backdropURL": "https://image.tmdb.org/t/p/w1280/4jdduww9j5RyzO4ITRcuBFhqNN1.jpg",
+      "imdbID": "tt19770238"
     }
   ]
 }
