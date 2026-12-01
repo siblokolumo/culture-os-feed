@@ -16,6 +16,21 @@ from urllib.error import HTTPError, URLError
 API = "https://api.themoviedb.org/3"
 IMAGE = "https://image.tmdb.org/t/p"
 
+# Curated identifiers for ambiguous titles, keyed by type, normalized title and year.
+IMDB_OVERRIDES = {
+    ("tv", "thediplomat", "2023"): "tt17491088",
+    ("movie", "aftersun", "2022"): "tt19770238",
+    ("movie", "pastlives", "2023"): "tt13238346",
+}
+
+def imdb_id(item, kind):
+    for field in ("imdbID", "imdbId", "imdb_id"):
+        value = str(item.get(field) or "")
+        if re.fullmatch(r"tt[0-9]+", value):
+            return value
+    return IMDB_OVERRIDES.get((kind, normalize(item.get("title", "")), str(item.get("year"))))
+
+
 def normalize(value):
     return "".join(c for c in unicodedata.normalize("NFKC", str(value)).casefold() if c.isalnum())
 
@@ -67,6 +82,13 @@ class TMDB:
                     raise RuntimeError("TMDB network error") from None
                 time.sleep(2 ** attempt)
 
+    def find_imdb(self, external_id, kind):
+        result = self.get("/find/" + external_id, external_source="imdb_id", language="en-US")
+        key = "tv_results" if kind == "tv" else "movie_results"
+        candidates = {r["id"]: r for r in result.get(key, [])
+                      if isinstance(r.get("id"), int) and not r.get("adult")}
+        return next(iter(candidates.values())) if len(candidates) == 1 else None
+
     def match(self, item, kind):
         title, year = item.get("title"), item.get("year")
         if not title or not re.fullmatch(r"[0-9]{4}", str(year)):
@@ -89,7 +111,22 @@ class TMDB:
             if lang == "en-US":
                 english_exact = exact
         candidates = {r["id"]: r for r in english_exact + exact}
-        return next(iter(candidates.values())) if len(candidates) == 1 else None
+        if len(candidates) == 1:
+            return next(iter(candidates.values()))
+        # Never use popularity or runtime alone to resolve ambiguous titles.
+        creator = normalize(item.get("creator") or item.get("director") or "")
+        if not creator or not 1 < len(candidates) <= 10:
+            return None
+        verified = []
+        for candidate in candidates.values():
+            details = self.get("/" + kind + "/" + str(candidate["id"]),
+                               language="en-US", append_to_response="credits")
+            people = details.get("created_by", []) if kind == "tv" else [
+                p for p in details.get("credits", {}).get("crew", [])
+                if p.get("job") == "Director"]
+            if any(normalize(p.get("name", "")) == creator for p in people):
+                verified.append(details)
+        return verified[0] if len(verified) == 1 else None
 
 def apply_images(item, match, kind):
     updated = dict(item)
@@ -112,12 +149,28 @@ def enrich_feed(feed, client):
     for item in feed["items"]:
         kind = media_type(item)
         known_id = item.get("tmdbID")
+        external_id = imdb_id(item, kind)
         if isinstance(known_id, int) and known_id > 0 and item.get("tmdbMediaType") == kind:
-            match = client.get("/" + kind + "/" + str(known_id), language="en-US")
+            match = client.get("/" + kind + "/" + str(known_id), language="en-US",
+                               append_to_response="external_ids")
+        elif external_id:
+            # Explicit IMDb IDs take priority over title guesses; a missing result remains unresolved.
+            match = client.find_imdb(external_id, kind)
         else:
             match = client.match(item, kind)
         if match:
-            items.append(apply_images(item, match, kind))
+            if "external_ids" not in match:
+                match = client.get("/" + kind + "/" + str(match["id"]), language="en-US",
+                                   append_to_response="external_ids")
+            resolved_imdb = match.get("external_ids", {}).get("imdb_id") or match.get("imdb_id")
+            if external_id and resolved_imdb != external_id:
+                items.append(item)
+                missing.append(str(item.get("id", "unknown")))
+                continue
+            updated = apply_images(item, match, kind)
+            if isinstance(resolved_imdb, str) and re.fullmatch(r"tt[0-9]+", resolved_imdb):
+                updated["imdbID"] = resolved_imdb
+            items.append(updated)
             matched += 1
         else:
             items.append(item)
@@ -145,6 +198,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(out["imdb"], "8,0")
         self.assertEqual(row["posterURL"], "old")
         self.assertEqual(apply_images(row, {"id": 9}, "tv")["posterURL"], "old")
+
+    def test_imdb_override(self):
+        self.assertEqual(imdb_id({"title": "The Diplomat", "year": 2023}, "tv"), "tt17491088")
+        self.assertIsNone(imdb_id({"title": "The Diplomat", "year": 2022}, "tv"))
+        self.assertEqual(imdb_id({"title": "The Diplomat", "year": 2023, "imdbID": "tt123"}, "tv"), "tt123")
+
+    def test_find_imdb(self):
+        client = TMDB("test")
+        client.get = lambda *a, **k: {"tv_results": [{"id": 123}], "movie_results": [{"id": 456}]}
+        self.assertEqual(client.find_imdb("tt123", "tv")["id"], 123)
+        self.assertEqual(client.find_imdb("tt123", "movie")["id"], 456)
 
     def test_unmatched(self):
         class Fake:
