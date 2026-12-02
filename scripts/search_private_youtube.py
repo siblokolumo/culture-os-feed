@@ -12,7 +12,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-from sync_private_catalog import Sheets
+from sync_private_catalog import Sheets, catalog_year, minimum_series_year
 from sync_private_trailers import TAB, FIELDS, ID, FIRST, OTHER, EPISODE, SUBTITLED, pad
 
 BAD = re.compile(r"\b(?:teaser|fan[\s-]*made|concept|reaction|review|recap|parody|compilation|opening credits|theme song|full episode|clip|promo compilation|tribute|behind the scenes|gameplay|remastered intro)\b", re.I)
@@ -140,9 +140,10 @@ def select(videos,row,ambiguous):
     return min(candidates,key=lambda x:x[0])[1] if candidates else ["","","YouTube: kein sicherer Treffer","","YOUTUBE_REVIEW"]
 
 def sync():
-    sheet=Sheets()
+    sheet = Sheets()
+    minimum_year = minimum_series_year(sheet)
     rows=[pad(r) for r in sheet.get(TAB+"!A1:X")]
-    if not rows or rows[0][8]!="IMDb-ID" or rows[0][10]!="TMDB-ID" or rows[0][19:24]!=FIELDS:
+    if not rows or rows[0][1] != "Erstes Jahr" or rows[0][8]!="IMDb-ID" or rows[0][10]!="TMDB-ID" or rows[0][19:24]!=FIELDS:
         raise RuntimeError("Unexpected catalog schema")
     client=YouTube(os.environ.get("YOUTUBE_API_KEY"))
     limit=min(95,max(1,int(os.environ.get("SEARCH_LIMIT","95"))))
@@ -154,12 +155,12 @@ def sync():
     for start in range(1,len(rows),10):
         end=min(start+10,len(rows))
         batch=rows[start:end]
-        values=[]
-        changed=False
-        for row in batch:
+        updates = []
+        for number, row in enumerate(batch, start=start+1):
             old=row[19:24]
             new=old
-            if (not stop and searched<limit and row[0] and not old[0] and
+            if (not stop and searched<limit and row[0] and catalog_year(row[1]) >= minimum_year
+                    and not old[0] and
                     old[-1] in ({"REVIEW_TRAILER","YOUTUBE_REVIEW"} if retry else {"REVIEW_TRAILER"})):
                 query=f'{row[0]} {row[1] or ""} {"season 1" if str(row[7])!="1" else ""} trailer English'
                 try:
@@ -170,13 +171,13 @@ def sync():
                     stop=True
                     counts["QUOTA_REACHED"]+=1
                 time.sleep(0.1)
-            values.append(new)
-            changed |= new!=old
-        if changed:
+            if new != old:
+                updates.append((number, new))
+        if updates:
             current=[pad(r) for r in sheet.get(TAB+"!A"+str(start+1)+":X"+str(end))]
             if current!=batch:
                 raise RuntimeError("Catalog changed during search; rerun")
-            sheet.write(TAB+"!T"+str(start+1)+":X"+str(end),values)
+            sheet.write_rows(TAB, ("T", "X"), updates)
         if stop or searched>=limit:
             break
     print("YouTube search summary (counts only):",json.dumps(dict(counts)), "searches:", searched)

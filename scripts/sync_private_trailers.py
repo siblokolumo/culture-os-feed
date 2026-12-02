@@ -11,7 +11,7 @@ import sys
 import time
 
 from enrich_tmdb import TMDB
-from sync_private_catalog import Sheets
+from sync_private_catalog import Sheets, catalog_year, minimum_series_year
 
 TAB = "'Serien-Katalog'"
 FIELDS = ["YouTube Trailer-ID", "Trailer Sprache", "Trailer Quelle",
@@ -99,21 +99,21 @@ def resolve(client, row):
 
 def sync():
     sheet = Sheets()
+    minimum_year = minimum_series_year(sheet)
     client = TMDB(os.environ.get("TMDB_ACCESS_TOKEN"))
     rows = [pad(r) for r in sheet.get(TAB + "!A1:X")]
-    if not rows or rows[0][8] != "IMDb-ID" or rows[0][10] != "TMDB-ID" or rows[0][19:24] != FIELDS:
+    if not rows or rows[0][1] != "Erstes Jahr" or rows[0][8] != "IMDb-ID" or rows[0][10] != "TMDB-ID" or rows[0][19:24] != FIELDS:
         raise RuntimeError("Unexpected catalog schema")
     counts = {"MATCHED":0, "REVIEW_ID":0, "REVIEW_TRAILER":0, "SKIPPED":0}
     refresh = os.environ.get("REFRESH_ALL") == "true"
     for start in range(1, len(rows), 20):
         end = min(start + 20, len(rows))
         batch = rows[start:end]
-        values = []
-        changed = False
-        for row in batch:
+        updates = []
+        for number, row in enumerate(batch, start=start+1):
             old = row[19:24]
             # Never overwrite manually verified entries.
-            if (not row[0] or old[-1] == "MANUAL"
+            if (not row[0] or catalog_year(row[1]) < minimum_year or old[-1] == "MANUAL"
                 or (not refresh and old[-1] == "MATCHED" and ID.fullmatch(str(old[0])) and old[1] == "en")):
                 new = old
                 counts["SKIPPED"] += 1
@@ -126,13 +126,13 @@ def sync():
                 else:
                     counts[new[-1]] += 1
                 time.sleep(0.10)
-            values.append(new)
-            changed |= new != old
-        if changed:
+            if new != old:
+                updates.append((number, new))
+        if updates:
             current = [pad(r) for r in sheet.get(TAB + "!A" + str(start+1) + ":X" + str(end))]
             if current != batch:
                 raise RuntimeError("Catalog changed during sync; rerun")
-            sheet.write(TAB + "!T" + str(start+1) + ":X" + str(end), values)
+            sheet.write_rows(TAB, ("T", "X"), updates)
     print("Trailer sync summary (counts only):", json.dumps(counts))
 
 def self_test():

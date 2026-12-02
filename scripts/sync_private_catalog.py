@@ -15,6 +15,28 @@ FIELDS = ["TMDB-ID", "TMDB Poster-Pfad", "TMDB Backdrop-Pfad", "TMDB Originaltit
           "TMDB Genres", "Originalsprache", "TMDB Keywords", "TMDB Sync (UTC)",
           "TMDB Abgleichstatus"]
 
+YEAR_PARAMETER = "Mindest-Erscheinungsjahr Serien"
+
+
+def catalog_year(value):
+    text = str(value).strip()
+    if not re.fullmatch(r"[0-9]{4}", text):
+        return 0
+    year = int(text)
+    return year if 1888 <= year <= 2100 else 0
+
+
+def minimum_series_year(sheet):
+    settings = sheet.get("'Konfiguration'!A:B")
+    matches = [row for row in settings if row and row[0] == YEAR_PARAMETER]
+    if len(matches) != 1 or len(matches[0]) < 2:
+        raise RuntimeError("Missing or duplicate series year setting")
+    year = catalog_year(matches[0][1])
+    if not year:
+        raise RuntimeError("Invalid series year setting")
+    return year
+
+
 def pad(row):
     return (list(row) + [""] * 19)[:19]
 
@@ -59,45 +81,57 @@ class Sheets:
         response.raise_for_status()
         return response.json().get("values", [])
 
-    def write(self, a1, rows):
-        response = self.session.put(self.base + "/values/" + quote(a1, safe=""),
-                                    params={"valueInputOption":"RAW"},
-                                    json={"values":rows}, timeout=60)
+    def write_rows(self, tab, columns, updates):
+        first, last = columns
+        data = [{"range": f"{tab}!{first}{number}:{last}{number}", "values": [values]}
+                for number, values in updates]
+        response = self.session.post(self.base + "/values:batchUpdate",
+                                     json={"valueInputOption": "RAW", "data": data},
+                                     timeout=60)
         response.raise_for_status()
 
 def sync():
     sheet = Sheets()
+    minimum_year = minimum_series_year(sheet)
     client = TMDB(os.environ.get("TMDB_ACCESS_TOKEN"))
     rows = [pad(r) for r in sheet.get(TAB + "!A1:S")]
-    if not rows or rows[0][8] != "IMDb-ID" or rows[0][10:19] != FIELDS:
+    if not rows or rows[0][1] != "Erstes Jahr" or rows[0][8] != "IMDb-ID" or rows[0][10:19] != FIELDS:
         raise RuntimeError("Unexpected catalog schema")
     counts = {"MATCHED":0, "PARTIAL":0, "REVIEW":0, "SKIPPED":0}
     refresh = os.environ.get("REFRESH_ALL") == "true"
     for start in range(1, len(rows), 20):
         end = min(start + 20, len(rows))
         batch = rows[start:end]
-        values = []
-        changed = False
-        for row in batch:
+        updates = []
+        for number, row in enumerate(batch, start=start+1):
             existing = row[10:19]
-            if not row[0] or (not refresh and existing[-1] == "MATCHED"):
-                values.append(existing)
+            if (not row[0] or catalog_year(row[1]) < minimum_year
+                    or (not refresh and existing[-1] == "MATCHED")):
                 counts["SKIPPED"] += 1
                 continue
             new = resolve(client, row)
-            values.append(new)
-            changed |= new != existing
+            if new != existing:
+                updates.append((number, new))
             counts[new[-1]] += 1
             time.sleep(0.08)
-        if changed:
+        if updates:
             # Abort if a user edits or sorts the affected rows during the API calls.
             current = [pad(r) for r in sheet.get(TAB + "!A" + str(start+1) + ":S" + str(end))]
             if current != batch:
                 raise RuntimeError("Catalog changed during sync; rerun")
-            sheet.write(TAB + "!K" + str(start+1) + ":S" + str(end), values)
+            sheet.write_rows(TAB, ("K", "S"), updates)
     print("Catalog sync summary (counts only):", json.dumps(counts))
 
 def self_test():
+    class Config:
+        def get(self, a1):
+            assert a1 == "'Konfiguration'!A:B"
+            return [["Parameter", "Wert"], [YEAR_PARAMETER, 2000]]
+
+    assert minimum_series_year(Config()) == 2000
+    assert [catalog_year(value) >= 2000 for value in (1999, 2000, "2001", "", "?", 2000.5)] == [
+        False, True, True, False, False, False]
+
     class Fake:
         def find_imdb(self, external, kind):
             return {"id": 123}
